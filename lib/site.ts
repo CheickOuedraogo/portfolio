@@ -35,4 +35,4 @@ export const PROFILES = [
   { name: "Kaggle", url: "https://www.kaggle.com/bocheik", handle: "bocheik" },
 ] as const;
 
-export const REPO_URL = "https://github.com/CheickOuedraogo/new-portfolio";
+export const REPO_URL = "https://github.com/CheickOuedraogo/portfolio";
