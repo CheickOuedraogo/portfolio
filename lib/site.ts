@@ -33,6 +33,7 @@ export const PROFILES = [
   { name: "LinkedIn", url: "https://www.linkedin.com/in/bonaventure-cheick-hamed-ouedraogo-4315b4415", handle: "Bonaventure Cheick Hamed Ouedraogo" },
   { name: "ORCID", url: "https://orcid.org/0009-0001-5846-1120", handle: "0009-0001-5846-1120" },
   { name: "Kaggle", url: "https://www.kaggle.com/bocheik", handle: "bocheik" },
+  { name: "Hugging Face", url: "https://huggingface.co/juju5301", handle: "juju5301" },
 ] as const;
 
 export const REPO_URL = "https://github.com/CheickOuedraogo/portfolio";

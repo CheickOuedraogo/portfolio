@@ -23,7 +23,6 @@ export const metadata: Metadata = {
   title: { default: PERSON.name, template: `%s · ${PERSON.name}` },
   authors: [{ name: PERSON.name, url: SITE_URL }],
   creator: PERSON.name,
-  icons: { icon: "/favicon.ico" },
 };
 
 export const viewport: Viewport = {
