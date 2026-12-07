@@ -7,7 +7,7 @@ import { PROJECTS } from "@/lib/content/projects";
 import { ld, PERSON_ID, personLd } from "@/lib/seo";
 import { abs, ME_URL, PERSON, PROFILES, SITE_URL } from "@/lib/site";
 
-/** me.cheick.dev: the long-form profile. Kept out of the navigation; Google finds it through the sitemap and the Person sameAs. */
+/** me.cheick.dev: the long-form profile. Kept out of the navigation; linked from the footer, the sitemap and the Person sameAs. */
 const meUrl = (locale: Locale) => (locale === "fr" ? ME_URL : `${ME_URL}/en`);
 
 const T = {

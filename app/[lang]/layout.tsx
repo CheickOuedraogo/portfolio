@@ -11,7 +11,7 @@ import { hasLocale, LOCALES, localePath, UI, type Locale } from "@/lib/i18n";
 import { PROJECTS } from "@/lib/content/projects";
 import { liveLabs } from "@/lib/content/labs";
 import { ld, PERSON_ID, personLd } from "@/lib/seo";
-import { PERSON, PROFILES, REPO_URL, SITE_URL } from "@/lib/site";
+import { ME_URL, PERSON, PROFILES, REPO_URL, SITE_URL } from "@/lib/site";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
@@ -103,7 +103,7 @@ export default async function Layout({ children, params }: LayoutProps<"/[lang]"
               ))}
             </ul>
             <footer className="site-footer">
-              <span>© {PERSON.name} · {PERSON.city}, {PERSON.country}</span>
+              <span>© {PERSON.name} · {PERSON.city}, {PERSON.country} · <a href={locale === "fr" ? ME_URL : `${ME_URL}/en`}>{t.about}</a></span>
               <span>{t.footerMade} · <a href={REPO_URL}>{t.source}</a></span>
               <Perf loaded={t.loaded} nodes={t.nodes} locale={locale} />
             </footer>

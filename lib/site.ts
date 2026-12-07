@@ -1,7 +1,7 @@
 import type { L10n } from "./i18n";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://cheick.dev").replace(/\/$/, "");
-/** The profile page lives on its own host; it is kept out of the navigation and found through the sitemap and structured data. */
+/** The profile page lives on its own host; it is kept out of the navigation, with a single discreet link in the footer. */
 export const ME_URL = (process.env.NEXT_PUBLIC_ME_URL ?? "https://me.cheick.dev").replace(/\/$/, "");
 
 export const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;

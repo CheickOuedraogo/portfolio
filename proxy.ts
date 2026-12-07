@@ -17,6 +17,11 @@ export function proxy(request: NextRequest) {
   const path = url.pathname;
 
   if (host === ME_HOST) {
+    // Its own tab and search-result icon: Google keeps one per host.
+    if (path === "/favicon.ico") {
+      url.pathname = "/me/favicon.ico";
+      return NextResponse.rewrite(url);
+    }
     if (path === "/" || path === "/en") {
       url.pathname = path === "/en" ? "/en/me" : "/fr/me";
       return NextResponse.rewrite(url);
@@ -41,5 +46,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Skip Next internals, API routes and any path with a file extension (images, weights, sitemap.xml, robots.txt).
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  matcher: ["/((?!_next|api|.*\\..*).*)", { source: "/favicon.ico", has: [{ type: "host", value: "me.cheick.dev" }] }],
 };
