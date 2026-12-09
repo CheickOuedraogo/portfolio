@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { toMainSite, useOnMeHost } from "./site-link";
 export type Command = { label: string; hint: string; href?: string; copy?: string };
 
 export function CommandPalette({
@@ -21,6 +22,7 @@ export function CommandPalette({
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  const onMe = useOnMeHost();
   const [query, setQuery] = useState("");
   const [sel, setSel] = useState(0);
   const [hint, setHint] = useState(placeholder);
@@ -63,7 +65,10 @@ export function CommandPalette({
       return;
     }
     dialog.current?.close();
-    if (c.href) router.push(c.href);
+    if (!c.href) return;
+    // On me.cheick.dev, "/" and "/en" are the profile itself (language switch); everything else belongs to cheick.dev.
+    if (onMe && c.href.startsWith("/") && c.href !== "/" && c.href !== "/en") location.href = toMainSite(c.href);
+    else router.push(c.href);
   };
 
   const active = Math.min(sel, Math.max(0, shown.length - 1));
