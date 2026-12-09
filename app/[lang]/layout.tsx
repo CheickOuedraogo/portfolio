@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { CommandPalette, type Command } from "@/components/command-palette";
 import { LangSwitch } from "@/components/lang-switch";
+import { SiteLink } from "@/components/site-link";
 import { hasLocale, LOCALES, localePath, UI, type Locale } from "@/lib/i18n";
 import { PROJECTS } from "@/lib/content/projects";
 import { liveLabs } from "@/lib/content/labs";
@@ -72,13 +73,14 @@ export default async function Layout({ children, params }: LayoutProps<"/[lang]"
         <a className="skip" href="#main">{t.skip}</a>
         <header className="edge">
           <div className="wrap site-header">
-            <Link className="brand" href={home}>{PERSON.name}</Link>
+            <SiteLink className="brand" href={home}>{PERSON.name}</SiteLink>
             <nav aria-label={locale === "fr" ? "Principale" : "Main"}>
-              <Link href={at("labo")}>{t.nav.lab}</Link>
-              <Link href={at("travaux")}>{t.nav.work}</Link>
-              <Link href={at("competences")}>{t.nav.skills}</Link>
-              <Link href={at("parcours")}>{t.nav.path}</Link>
-              <Link href={at("contact")}>{t.nav.contact}</Link>
+              <SiteLink href={at("labo")}>{t.nav.lab}</SiteLink>
+              <SiteLink href={at("travaux")}>{t.nav.work}</SiteLink>
+              <SiteLink href={at("competences")}>{t.nav.skills}</SiteLink>
+              <SiteLink href={at("parcours")}>{t.nav.path}</SiteLink>
+              {/* Contact is in this layout's own footer band, so it works on both hosts. */}
+              <a href="#contact">{t.nav.contact}</a>
             </nav>
             <div className="tools">
               <Suspense fallback={<Link href={localePath(locale === "fr" ? "en" : "fr", "/")}>{t.switchTo}</Link>}>
