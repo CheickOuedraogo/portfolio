@@ -14,7 +14,7 @@ import { PERSON } from "@/lib/site";
 const T = {
   fr: {
     title: "Cheick Ouedraogo, ingénieur logiciel Data et IA",
-    description: "Cheick Ouedraogo, ingénieur logiciel orienté Data et IA à Bobo-Dioulasso : réseaux de neurones dans le navigateur, applications natives en Rust et C++. Ouvert aux stages, missions freelance et postes.",
+    description: "Ingénieur logiciel Data et IA à Bobo-Dioulasso : IA dans le navigateur, applications Rust et C++, web. Ouvert aux stages, missions freelance et postes.",
     try: "Essayer le labo",
     write: "Me contacter",
     lab: "Labo",
@@ -37,7 +37,7 @@ const T = {
   },
   en: {
     title: "Cheick Ouedraogo, software engineer in Data and AI",
-    description: "Cheick Ouedraogo, software engineer in Data and AI based in Bobo-Dioulasso: neural networks in the browser, native apps in Rust and C++. Open to internships, freelance work and full-time roles.",
+    description: "Software engineer in Data and AI in Bobo-Dioulasso: AI in the browser, native apps in Rust and C++, web. Open to internships, freelance and full-time roles.",
     try: "Try the lab",
     write: "Get in touch",
     lab: "Lab",
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = T[lang];
-  return { ...pageMeta(lang, "/", t.title, t.description, PERSON.photo), title: { absolute: t.title } };
+  return { ...pageMeta(lang, "/", t.title, t.description), title: { absolute: t.title } };
 }
 
 export default async function Home({ params }: PageProps<"/[lang]">) {

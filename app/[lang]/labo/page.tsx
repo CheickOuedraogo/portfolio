@@ -6,14 +6,14 @@ import { LABS } from "@/lib/content/labs";
 import { pageMeta } from "@/lib/seo";
 
 const T = {
-  fr: { title: "Labo", h1: "Labo", lede: "Des expériences d'apprentissage automatique et de calcul qui tournent dans votre navigateur, sur de vrais modèles entraînés, avec leurs mesures en direct.", soon: "bientôt" },
-  en: { title: "Lab", h1: "Lab", lede: "Machine learning and computing experiments that run in your browser, on real trained models, with live measurements.", soon: "soon" },
+  fr: { seo: "Labo : expériences d'IA dans le navigateur", title: "Labo", h1: "Labo", lede: "Des expériences d'apprentissage automatique et de calcul qui tournent dans votre navigateur, sur de vrais modèles entraînés, avec leurs mesures en direct.", soon: "bientôt" },
+  en: { seo: "Lab: AI experiments in the browser", title: "Lab", h1: "Lab", lede: "Machine learning and computing experiments that run in your browser, on real trained models, with live measurements.", soon: "soon" },
 };
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/labo">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return pageMeta(lang, "/labo", T[lang].title, T[lang].lede);
+  return pageMeta(lang, "/labo", T[lang].seo, T[lang].lede);
 }
 
 export default async function LabIndex({ params }: PageProps<"/[lang]/labo">) {
