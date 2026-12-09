@@ -82,6 +82,54 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "schedule",
+    title: "Schedule",
+    kind: both("Outil · application web", "Tool · web app"),
+    tagline: both(
+      "Un emploi du temps de la semaine en blocs à glisser-déposer, pensé pour les étudiants.",
+      "A weekly timetable made of drag-and-drop blocks, built for students.",
+    ),
+    summary: both(
+      "On glisse ses cours, ses révisions et son sport sur la semaine, on les déplace et on les étire à la souris ou au doigt, puis on recopie la semaine type sur la suivante en un clic.",
+      "Drag your classes, revision sessions and workouts onto the week, move and stretch them with a mouse or a finger, then copy your typical week onto the next one in one click.",
+    ),
+    seoTitle: both(
+      "Schedule, emploi du temps étudiant en glisser-déposer",
+      "Schedule, a drag-and-drop student timetable",
+    ),
+    seoDescription: both(
+      "Schedule est un emploi du temps de la semaine gratuit pour étudiants : blocs réutilisables à glisser-déposer, copier-coller d'une semaine à l'autre, annuler, bilan des heures, sans compte.",
+      "Schedule is a free weekly timetable for students: reusable drag-and-drop blocks, copy and paste between weeks, undo, hours per subject, no account.",
+    ),
+    keywords: ["emploi du temps étudiant", "student timetable", "planning de la semaine", "weekly planner", "glisser-déposer", "drag and drop calendar", "React", "TypeScript"],
+    image: { src: "/projects/schedule.webp", alt: both("Schedule : une semaine d'étudiant en blocs de couleur", "Schedule: a student's week in coloured blocks"), width: 1600, height: 1000 },
+    repo: "https://github.com/CheickOuedraogo/schedule",
+    demo: "https://schedule.cheick.dev",
+    platforms: ["Web"],
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Web browser",
+    lastCommit: "2026-12-09T18:00:00Z",
+    specs: [
+      { k: both("pile", "stack"), v: both("React 19 · TypeScript · Vite", "React 19 · TypeScript · Vite") },
+      { k: both("gestes", "gestures"), v: both("Pointer Events : souris, stylet, doigt", "Pointer Events: mouse, pen, finger") },
+      { k: both("données", "data"), v: both("dans le navigateur, export JSON", "in the browser, JSON export") },
+    ],
+    features: [
+      { t: both("Des blocs qu'on pose", "Blocks you drop in"), d: both("Cours, TD, révisions, sport : chaque bloc garde sa couleur et sa durée. On le glisse sur un créneau, ou on le touche puis on touche le créneau au téléphone.", "Class, tutorial, revision, sport: each block keeps its colour and length. Drag it onto a slot, or on a phone tap it and then tap the slot.") },
+      { t: both("Une semaine se recopie", "A week copies over"), d: both("Copier la semaine, aller sur une autre, coller. Coller deux fois ne crée pas de doublons, et « dupliquer sur la semaine suivante » fait tout d'un coup.", "Copy the week, go to another one, paste. Pasting twice creates no duplicates, and “duplicate to next week” does it all at once.") },
+      { t: both("Chaque geste s'annule", "Every gesture can be undone"), d: both("Déplacer, étirer, dupliquer avec Alt : un geste est une étape d'annulation. Le bilan de la semaine montre les heures par matière.", "Move, stretch, Alt-drag to duplicate: one gesture is one undo step. The weekly summary shows hours per subject.") },
+    ],
+    anatomy: [
+      { t: both("Glisser-déposer maison", "Hand-rolled drag and drop"), d: both("Un seul contrôleur sur les Pointer Events gère déplacer, étirer, créer et poser un bloc, avec défilement automatique près des bords. Rien n'est enregistré avant de relâcher.", "A single Pointer Events controller handles moving, stretching, creating and dropping blocks, with auto-scroll near the edges. Nothing is saved until release.") },
+      { t: both("Sans serveur", "No server"), d: both("Les données restent dans le navigateur, validées au chargement et à l'import. L'historique annuler/rétablir garde les cent derniers gestes.", "Data stays in the browser, validated on load and on import. The undo history keeps the last hundred gestures.") },
+    ],
+    faq: [
+      { q: both("Faut-il créer un compte ?", "Do I need an account?"), a: both("Non. Tout est enregistré dans votre navigateur.", "No. Everything is saved in your browser.") },
+      { q: both("Comment passer d'un appareil à l'autre ?", "How do I move to another device?"), a: both("Exportez une sauvegarde JSON depuis le menu, puis importez-la sur l'autre appareil.", "Export a JSON backup from the menu, then import it on the other device.") },
+      { q: both("Ça marche sur téléphone ?", "Does it work on a phone?"), a: both("Oui : les blocs se déplacent au doigt, et la liste des blocs s'ouvre en tiroir.", "Yes: blocks move with a finger, and the block list opens as a drawer.") },
+    ],
+  },
+  {
     slug: "sillon",
     title: "Sillon",
     kind: both("Application de bureau · Linux, Windows", "Desktop app · Linux, Windows"),
