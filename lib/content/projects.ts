@@ -115,7 +115,7 @@ export const PROJECTS: Project[] = [
       { k: both("données", "data"), v: both("dans le navigateur, export JSON", "in the browser, JSON export") },
     ],
     features: [
-      { t: both("Des blocs qu'on pose", "Blocks you drop in"), d: both("Travail, réunion, sport, trajet, temps perso : chaque bloc garde sa couleur et sa durée. On le glisse sur un créneau, ou on le touche puis on touche le créneau au téléphone.", "Work, meeting, sport, commute, personal time: each block keeps its colour and length. Drag it onto a slot, or on a phone tap it and then tap the slot.") },
+      { t: both("Des blocs qu'on pose", "Blocks you drop in"), d: both("Travail, rendez-vous, tâche, pause, sport, loisirs : chaque bloc garde sa couleur et sa durée. On le glisse sur un créneau, ou on le touche puis on touche le créneau au téléphone.", "Work, appointment, task, break, sport, leisure: each block keeps its colour and length. Drag it onto a slot, or on a phone tap it and then tap the slot.") },
       { t: both("Des obligations verrouillées", "Locked obligations"), d: both("Un rendez-vous ou une réunion porte un cadenas : impossible de le déplacer ou de l'effacer par erreur, et vider la semaine le garde. Le bilan sépare heures obligatoires et heures libres.", "An appointment or a meeting carries a padlock: it cannot be moved or deleted by accident, and clearing the week keeps it. The summary separates fixed hours from free ones.") },
       { t: both("Une semaine se recopie", "A week copies over"), d: both("Copier la semaine, aller sur une autre, coller. Coller deux fois ne crée pas de doublons, et « dupliquer sur la semaine suivante » fait tout d'un coup.", "Copy the week, go to another one, paste. Pasting twice creates no duplicates, and “duplicate to next week” does it all at once.") },
       { t: both("Chaque geste s'annule", "Every gesture can be undone"), d: both("Déplacer, étirer, dupliquer avec Alt : un geste est une étape d'annulation. Le bilan de la semaine montre les heures par activité.", "Move, stretch, Alt-drag to duplicate: one gesture is one undo step. The weekly summary shows hours per activity.") },
@@ -125,10 +125,10 @@ export const PROJECTS: Project[] = [
       { t: both("Sans serveur", "No server"), d: both("Les données restent dans le navigateur, validées au chargement et à l'import. L'historique annuler/rétablir garde les cent derniers gestes.", "Data stays in the browser, validated on load and on import. The undo history keeps the last hundred gestures.") },
     ],
     faq: [
-      { q: both("C'est seulement pour les étudiants ?", "Is it only for students?"), a: both("Non. Les blocs de départ couvrent le travail, les rendez-vous, le sport et la vie perso, et on crée les siens en deux clics.", "No. The starter blocks cover work, appointments, sport and personal life, and you can create your own in two clicks.") },
+      { q: both("C'est seulement pour les étudiants ?", "Is it only for students?"), a: both("Non. Les blocs de départ sont génériques (travail, rendez-vous, tâche, pause, loisirs…) et on crée les siens en deux clics.", "No. The starter blocks are generic (work, appointment, task, break, leisure…) and you can create your own in two clicks.") },
       { q: both("Faut-il créer un compte ?", "Do I need an account?"), a: both("Non. Tout est enregistré dans votre navigateur.", "No. Everything is saved in your browser.") },
       { q: both("Comment passer d'un appareil à l'autre ?", "How do I move to another device?"), a: both("Exportez une sauvegarde JSON depuis le menu, puis importez-la sur l'autre appareil.", "Export a JSON backup from the menu, then import it on the other device.") },
-      { q: both("Ça marche sur téléphone ?", "Does it work on a phone?"), a: both("Oui : les blocs se déplacent au doigt, et la liste des blocs s'ouvre en tiroir.", "Yes: blocks move with a finger, and the block list opens as a drawer.") },
+      { q: both("Ça marche sur téléphone ?", "Does it work on a phone?"), a: both("Oui : sur téléphone on voit un jour à la fois, on passe d'un jour à l'autre d'un balayage, et les blocs se déplacent au doigt.", "Yes: on a phone you see one day at a time, swipe from one day to the next, and move blocks with a finger.") },
     ],
   },
   {
