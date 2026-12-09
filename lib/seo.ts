@@ -2,11 +2,22 @@ import type { Metadata } from "next";
 import { localePath, OG_LOCALE, type Locale } from "./i18n";
 import { abs, ME_URL, PERSON, PROFILES, SITE_URL } from "./site";
 
-/** Canonical + hreflang for a path that exists in both languages on the main host. */
-export const pageMeta = (locale: Locale, path: string, title: string, description: string, image?: string): Metadata => {
+export type ShareImage = { url: string; width: number; height: number; alt: string };
+
+/** The 1200 × 630 card shown when a page without its own picture is shared (LinkedIn, WhatsApp, X, Slack…). */
+export const defaultShareImage = (locale: Locale): ShareImage => ({
+  url: `/og/cheick-dev-${locale}.png`,
+  width: 1200,
+  height: 630,
+  alt: locale === "fr" ? `${PERSON.name}, ingénieur logiciel Data et IA` : `${PERSON.name}, software engineer in Data and AI`,
+});
+
+/** Canonical + hreflang + share preview for a path that exists in both languages on the main host. */
+export const pageMeta = (locale: Locale, path: string, title: string, description: string, image?: ShareImage): Metadata => {
   const fr = abs(localePath("fr", path));
   const en = abs(localePath("en", path));
   const url = locale === "fr" ? fr : en;
+  const img = image ?? defaultShareImage(locale);
   return {
     title,
     description,
@@ -19,9 +30,9 @@ export const pageMeta = (locale: Locale, path: string, title: string, descriptio
       siteName: PERSON.name,
       locale: OG_LOCALE[locale],
       alternateLocale: OG_LOCALE[locale === "fr" ? "en" : "fr"],
-      ...(image ? { images: [{ url: image }] } : {}),
+      images: [img],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [img] },
   };
 };
 

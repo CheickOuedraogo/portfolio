@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projets/[s
   const { lang, slug } = await params;
   const p = findProject(slug);
   if (!hasLocale(lang) || !p) return {};
-  return { ...pageMeta(lang, `/projets/${slug}`, p.seoTitle[lang], p.seoDescription[lang], p.image.src), keywords: p.keywords };
+  return { ...pageMeta(lang, `/projets/${slug}`, p.seoTitle[lang], p.seoDescription[lang], { url: `/og/projects/${p.slug}.jpg`, width: 1200, height: 750, alt: p.image.alt[lang] }), keywords: p.keywords };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/[lang]/projets/[slug]">) {

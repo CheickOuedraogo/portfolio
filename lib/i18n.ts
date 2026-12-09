@@ -26,11 +26,7 @@ export const UI = {
     paletteEmpty: "Aucune action",
     copied: "Adresse copiée",
     skip: "Aller au contenu",
-    footerMade: "Composé en Geist · Next.js, Vercel",
-    source: "code source",
     about: "À propos",
-    loaded: "page chargée en",
-    nodes: "nœuds",
   },
   en: {
     nav: { lab: "Lab", work: "Work", skills: "Skills", path: "Background", contact: "Contact" },
@@ -41,11 +37,7 @@ export const UI = {
     paletteEmpty: "No action",
     copied: "Address copied",
     skip: "Skip to content",
-    footerMade: "Set in Geist · Next.js, Vercel",
-    source: "source code",
     about: "About",
-    loaded: "page loaded in",
-    nodes: "nodes",
   },
 } as const;
 
