@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
     platforms: ["Web"],
     applicationCategory: "EducationalApplication",
     operatingSystem: "Web browser",
-    lastCommit: "2026-12-09T18:00:00Z",
+    lastCommit: "2026-12-09T19:09:12Z",
     specs: [
       { k: both("pile", "stack"), v: both("React 19 · TypeScript · Vite", "React 19 · TypeScript · Vite") },
       { k: both("gestes", "gestures"), v: both("Pointer Events : souris, stylet, doigt", "Pointer Events: mouse, pen, finger") },
