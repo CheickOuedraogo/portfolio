@@ -7,8 +7,8 @@ import { PROJECTS } from "@/lib/content/projects";
 import { pageMeta } from "@/lib/seo";
 
 const T = {
-  fr: { title: "Projets", lede: "Ink, Schedule, Sillon et Pomo : un réseau de neurones dans le navigateur, un emploi du temps étudiant en glisser-déposer, un lecteur de musique pour Linux et Windows, un minuteur Pomodoro natif pour Arch Linux.", product: "Fiche produit" },
-  en: { title: "Projects", lede: "Ink, Schedule, Sillon and Pomo: a neural network in the browser, a drag-and-drop student timetable, a music player for Linux and Windows, a native Pomodoro timer for Arch Linux.", product: "Product page" },
+  fr: { title: "Projets", lede: "Ink, Schedule, Sillon et Pomo : un réseau de neurones dans le navigateur, un planning de la semaine en glisser-déposer, un lecteur de musique pour Linux et Windows, un minuteur Pomodoro natif pour Arch Linux.", product: "Fiche produit" },
+  en: { title: "Projects", lede: "Ink, Schedule, Sillon and Pomo: a neural network in the browser, a drag-and-drop weekly planner, a music player for Linux and Windows, a native Pomodoro timer for Arch Linux.", product: "Product page" },
 };
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/projets">): Promise<Metadata> {
