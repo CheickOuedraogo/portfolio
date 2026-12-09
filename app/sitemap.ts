@@ -23,8 +23,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LABS.map((l) => both(`/labo/${l.slug}`, latest, 0.6)),
   ];
   // One <url> per language, each listing both versions.
-  return entries.flatMap((e) => {
+  const pages = entries.flatMap((e) => {
     const langs = e.alternates!.languages as Record<string, string>;
     return [e, { ...e, url: langs.en }];
   });
+  // Tools that live on their own cheick.dev subdomain (schedule.cheick.dev…): the domain property in Search Console covers them.
+  const apps = PROJECTS.filter((p) => p.demo && new URL(p.demo).hostname.endsWith(".cheick.dev")).map((p) => ({
+    url: p.demo!,
+    lastModified: p.lastCommit,
+    priority: 0.7,
+  }));
+  return [...pages, ...apps];
 }
