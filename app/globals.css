@@ -211,3 +211,15 @@ dialog.palette button[aria-selected="true"], dialog.palette button:hover { backg
 }
 .page-head p.kicker { font-size: 13px; margin: 0 0 16px; }
 .layer span { left: 112%; background: var(--panel); padding: 0 4px; border-radius: 3px; }
+
+/* Jeux (accueil) et pages de présentation des jeux */
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 40px; border-top: 1px solid var(--ink); padding-top: 40px; }
+.game-card h3 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1; letter-spacing: -.04em; margin: 0 0 12px; }
+.game-card h3 a { text-decoration: none; }
+.game-card > p:not(.kicker) { margin: 0 0 22px; color: var(--mute); max-width: 34em; }
+.game-card .kicker { margin: 20px 0 10px; }
+.game-card .ctas { justify-content: flex-start; }
+.game-shot { display: block; }
+.game-shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); transition: transform .2s; }
+.game-shot:hover img { transform: translateY(-3px); }
+.product .display.game-title { font-size: clamp(56px, 8vw, 128px); }
