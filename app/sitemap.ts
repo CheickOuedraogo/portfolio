@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { localePath } from "@/lib/i18n";
 import { LABS } from "@/lib/content/labs";
+import { aboutPath, GAMES, playPath } from "@/lib/content/games";
 import { PROJECTS } from "@/lib/content/projects";
 import { abs, ME_URL } from "@/lib/site";
 
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PROJECTS.map((p) => both(`/projets/${p.slug}`, p.lastCommit, 0.8)),
     both("/labo", latest, 0.6),
     ...LABS.map((l) => both(`/labo/${l.slug}`, latest, 0.6)),
+    ...GAMES.map((g) => both(aboutPath(g), g.lastCommit, 0.6)),
   ];
   // One <url> per language, each listing both versions.
   const pages = entries.flatMap((e) => {
@@ -33,5 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: p.lastCommit,
     priority: 0.7,
   }));
-  return [...pages, ...apps];
+  // The games themselves, served under /game/<slug>/ (in French only).
+  const games = GAMES.map((g) => ({ url: abs(playPath(g)), lastModified: g.lastCommit, priority: 0.6 }));
+  return [...pages, ...apps, ...games];
 }

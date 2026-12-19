@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Relief } from "@/components/relief";
@@ -8,6 +9,7 @@ import { hasLocale, localePath, type Locale } from "@/lib/i18n";
 import { FACTS, HERO, NOTES, PRINCIPLES, SKILLS, TIMELINE } from "@/lib/content/profile";
 import { findProject, PROJECTS } from "@/lib/content/projects";
 import { LABS, liveLabs } from "@/lib/content/labs";
+import { aboutPath, GAMES, playPath } from "@/lib/content/games";
 import { pageMeta } from "@/lib/seo";
 import { PERSON } from "@/lib/site";
 
@@ -25,6 +27,10 @@ const T = {
     work: "Travaux",
     workSub: "Des logiciels publiés, qu'on peut installer ou utiliser aujourd'hui.",
     product: "Fiche produit",
+    games: "Jeux",
+    gamesSub: "À côté du travail : des jeux faits de A à Z, qui se jouent ici même, dans le navigateur.",
+    play: "Jouer",
+    aboutGame: "Présentation",
     skills: "Compétences",
     skillsSub: "Ce que je sais faire, et où le vérifier.",
     domain: "Domaine",
@@ -48,6 +54,10 @@ const T = {
     work: "Work",
     workSub: "Shipped software you can install or use today.",
     product: "Product page",
+    games: "Games",
+    gamesSub: "On the side: games built from scratch, playable right here, in the browser.",
+    play: "Play",
+    aboutGame: "About",
     skills: "Skills",
     skillsSub: "What I can do, and where to check it.",
     domain: "Domain",
@@ -164,6 +174,30 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 </article>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Side projects: a section of the home page, kept out of the main navigation on purpose. */}
+      <section className="band" id="jeux" aria-labelledby="jeux-title">
+        <div className="wrap">
+          <h2 className="section" id="jeux-title">{t.games}</h2>
+          <p className="sub">{t.gamesSub}</p>
+          <div className="games">
+            {GAMES.map((g) => (
+              <article className="game-card" key={g.slug}>
+                <Link href={localePath(locale, aboutPath(g))} className="game-shot">
+                  <Image src={g.image.src} alt={g.image.alt[locale]} width={g.image.width} height={g.image.height} sizes="(max-width: 900px) 92vw, 600px" />
+                </Link>
+                <p className="kicker mono">{g.kind[locale]}</p>
+                <h3><Link href={localePath(locale, aboutPath(g))}>{g.title}</Link></h3>
+                <p>{g.tagline[locale]}</p>
+                <div className="ctas">
+                  <a className="btn solid" href={playPath(g)}>{t.play}</a>
+                  <Link className="btn" href={localePath(locale, aboutPath(g))}>{t.aboutGame}</Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

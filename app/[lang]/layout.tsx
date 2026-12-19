@@ -8,6 +8,7 @@ import { CommandPalette, type Command } from "@/components/command-palette";
 import { LangSwitch } from "@/components/lang-switch";
 import { SiteLink } from "@/components/site-link";
 import { hasLocale, LOCALES, localePath, UI, type Locale } from "@/lib/i18n";
+import { GAMES, playPath } from "@/lib/content/games";
 import { PROJECTS } from "@/lib/content/projects";
 import { liveLabs } from "@/lib/content/labs";
 import { ld, PERSON_ID, personLd } from "@/lib/seo";
@@ -51,6 +52,7 @@ export default async function Layout({ children, params }: LayoutProps<"/[lang]"
     ...liveLabs().map((l) => ({ label: `${t.nav.lab} ${l.number} · ${l.title[locale]}`, hint: "/labo", href: localePath(locale, `/labo/${l.slug}`) })),
     { label: t.nav.work, hint: "#travaux", href: at("travaux") },
     ...PROJECTS.map((p) => ({ label: p.title, hint: p.kind[locale], href: localePath(locale, `/projets/${p.slug}`) })),
+    ...GAMES.map((g) => ({ label: `${locale === "fr" ? "Jouer" : "Play"} · ${g.title}`, hint: g.kind[locale], href: playPath(g) })),
     { label: t.nav.skills, hint: "#competences", href: at("competences") },
     { label: t.nav.path, hint: "#parcours", href: at("parcours") },
     { label: locale === "fr" ? "Copier l'adresse e-mail" : "Copy email address", hint: PERSON.email, copy: PERSON.email },

@@ -68,6 +68,8 @@ export function CommandPalette({
     if (!c.href) return;
     // On me.cheick.dev, "/" and "/en" are the profile itself (language switch); everything else belongs to cheick.dev.
     if (onMe && c.href.startsWith("/") && c.href !== "/" && c.href !== "/en") location.href = toMainSite(c.href);
+    // A game (/game/<slug>/) is another app served by its own deployment: a full page load, not the router.
+    else if (/^\/game\/[^/]+\/$/.test(c.href)) location.href = c.href;
     else router.push(c.href);
   };
 
